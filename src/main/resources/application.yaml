@@ -1,12 +1,10 @@
 spring:
   application:
     name: daybook
-  config:
-    import: optional:file:.env[.properties]
+  # 손으로 시험하는 테스트용 DB다. 개발용 DB는 application-real.yaml에 있다.
   datasource:
-    url: jdbc:postgresql://127.0.0.1:5433/daybook
-    username: daybook
-    # 끝의 콜론(빈 기본값)이 있어야 비밀번호가 없을 때 '인증 실패'가 아니라 '비밀번호가 없음' 오류가 난다.
-    password: ${POSTGRES_PASSWORD:}
+    url: jdbc:postgresql://127.0.0.1:5434/daybook_test
+    username: daybook_test
+    password: daybook_test
 server:
   port: 8081

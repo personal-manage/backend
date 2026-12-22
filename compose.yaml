@@ -15,6 +15,22 @@ services:
       # PostgreSQL 18부터 /var/lib/postgresql/data가 아니라 이 경로다.
       - daybook-db:/var/lib/postgresql
 
+  # 마음껏 지워도 되는 테스트용 DB. 실제 매매 내역을 넣지 않는다.
+  test-db:
+    image: postgres:18
+    # 이름을 적을 때만 켜진다: docker compose up -d test-db
+    profiles: [test]
+    environment:
+      POSTGRES_DB: daybook_test
+      POSTGRES_USER: daybook_test
+      POSTGRES_PASSWORD: daybook_test
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - daybook-test-db:/var/lib/postgresql
+
 volumes:
   daybook-db:
     name: daybook-db
+  daybook-test-db:
+    name: daybook-test-db
