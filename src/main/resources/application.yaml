@@ -8,3 +8,5 @@ spring:
     username: daybook
     # 끝의 콜론(빈 기본값)이 있어야 비밀번호가 없을 때 '인증 실패'가 아니라 '비밀번호가 없음' 오류가 난다.
     password: ${POSTGRES_PASSWORD:}
+server:
+  port: 8081
