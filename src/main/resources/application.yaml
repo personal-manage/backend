@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: daybook
+  autoconfigure:
+    # 임시: DB를 정하기 전까지 DataSource 자동 설정을 제외한다. DB를 정하면 autoconfigure 설정을 지운다.
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
