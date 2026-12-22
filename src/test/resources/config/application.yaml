@@ -1,0 +1,4 @@
+# 시험이 개발용 DB에 붙지 않게 막는다. DB가 필요한 시험은 TestcontainersConfiguration을 @Import한다.
+spring:
+  datasource:
+    url: jdbc:postgresql://import-testcontainers-configuration.invalid/daybook

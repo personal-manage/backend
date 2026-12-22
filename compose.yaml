@@ -1,0 +1,20 @@
+name: daybook
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: daybook
+      POSTGRES_USER: daybook
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env 파일에 POSTGRES_PASSWORD를 적으세요}
+    ports:
+      # 5432는 이 컴퓨터의 Postgres.app이 쓴다.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # PostgreSQL 18부터 /var/lib/postgresql/data가 아니라 이 경로다.
+      - daybook-db:/var/lib/postgresql
+
+volumes:
+  daybook-db:
+    name: daybook-db
