@@ -1,10 +1,10 @@
 spring:
   application:
     name: daybook
-  # 손으로 시험하는 테스트용 DB다. 개발용 DB는 application-real.yaml에 있다.
+  # 손으로 시험하는 로컬 DB다. 개발용 DB는 application-real.yaml에 있다.
   datasource:
-    url: jdbc:postgresql://127.0.0.1:5434/daybook_test
-    username: daybook_test
-    password: daybook_test
+    url: jdbc:postgresql://127.0.0.1:5434/daybook_local
+    username: daybook_local
+    password: daybook_local
 server:
   port: 8081

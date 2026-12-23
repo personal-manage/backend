@@ -11,12 +11,12 @@ import org.springframework.core.env.Environment;
 class DatabaseTargetTests {
 
 	@Test
-	void defaultIsTestDatabase() {
+	void defaultIsLocalDatabase() {
 		Environment environment = mainSettings("");
 
 		assertThat(environment.getProperty("spring.datasource.url"))
-			.isEqualTo("jdbc:postgresql://127.0.0.1:5434/daybook_test");
-		assertThat(environment.getProperty("spring.datasource.username")).isEqualTo("daybook_test");
+			.isEqualTo("jdbc:postgresql://127.0.0.1:5434/daybook_local");
+		assertThat(environment.getProperty("spring.datasource.username")).isEqualTo("daybook_local");
 		assertThat(environment.getProperty("spring.config.import")).isNull();
 	}
 
