@@ -4,7 +4,7 @@
 
 Docker Desktop을 켜고 이 폴더에서 실행한다.
 
-1. 처음 한 번: `.env.example`을 `.env`로 복사하고 `POSTGRES_PASSWORD`를 적는다. 영문과 숫자만 쓴다. 이미 있으면 건너뛴다. 로컬 DB만 켤 때도 이 파일이 있어야 한다.
+1. 처음 한 번: 이 폴더에 `.env` 파일을 만들고 `POSTGRES_PASSWORD=비밀번호` 한 줄을 적는다. 비밀번호는 영문과 숫자만 쓴다. 이미 있으면 건너뛴다. 로컬 DB만 켤 때도 이 파일이 있어야 한다.
 2. 로컬 DB: `docker compose up -d local-db`. 컴퓨터나 Docker를 다시 켜면 이 명령도 다시 실행한다.
 3. 서버: `./gradlew bootRun`. IDE로 실행할 때는 작업 폴더를 이 폴더로 둔다.
    8081 포트가 비어 있어야 한다. 쓰이는 중이면 `./gradlew bootRun --args='--server.port=8082'`로 켠다.

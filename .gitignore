@@ -41,6 +41,7 @@ out/
 
 ### 비밀번호 ###
 .env
+.env.example
 
 ### DB 백업 ###
 /backups/
