@@ -1,0 +1,6 @@
+# prod 프로필이 켜져도 시험이 실제 DB에 붙지 않게 막는다. 계정은 환경 변수 없이도 시험이 돌게 하는 가짜 값이다.
+spring:
+  datasource:
+    url: jdbc:postgresql://import-testcontainers-configuration.invalid/daybook
+    username: none
+    password: none

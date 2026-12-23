@@ -1,10 +1,9 @@
+# 모든 프로필의 공통 값. DB 접속 정보는 application-{local,dev,prod}.yaml에 있다.
 spring:
   application:
     name: daybook
-  # 손으로 시험하는 로컬 DB다. 개발용 DB는 application-real.yaml에 있다.
-  datasource:
-    url: jdbc:postgresql://127.0.0.1:5434/daybook_local
-    username: daybook_local
-    password: daybook_local
+  profiles:
+    # 프로필을 적지 않은 실행에만 쓴다.
+    active: local
 server:
   port: 8081

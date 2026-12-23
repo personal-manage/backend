@@ -1,0 +1,6 @@
+# 운영 DB. 접속 정보는 환경 변수로만 받는다. 빠진 값은 ProdDatabaseCheck가 알린다.
+spring:
+  datasource:
+    url: ${DAYBOOK_DB_URL:}
+    username: ${DAYBOOK_DB_USERNAME:}
+    password: ${DAYBOOK_DB_PASSWORD:}

@@ -1,4 +1,5 @@
-# 시험이 개발용 DB에 붙지 않게 막는다. DB가 필요한 시험은 TestcontainersConfiguration을 @Import한다.
+# 시험이 로컬·개발용·운영 DB에 붙지 않게 막는다. DB가 필요한 시험은 TestcontainersConfiguration을 @Import한다.
+# 프로필 파일이 이 파일보다 우선하므로, 프로필을 추가하면 여기에도 application-{프로필}.yaml을 추가한다.
 spring:
   datasource:
     url: jdbc:postgresql://import-testcontainers-configuration.invalid/daybook

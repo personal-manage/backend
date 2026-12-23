@@ -1,4 +1,4 @@
-# 개발용 DB. --spring.profiles.active=real을 적은 실행에서만 쓴다. 이 값을 셸이나 IDE에 저장하지 않는다.
+# 개발용 DB. --spring.profiles.active=dev를 적은 실행에서만 쓴다. 이 값을 셸이나 IDE에 저장하지 않는다.
 spring:
   config:
     import: optional:file:.env[.properties]

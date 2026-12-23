@@ -1,4 +1,4 @@
-# real 프로필이 켜진 환경에서도 시험이 개발용 DB에 붙지 않게 막는다.
+# local 프로필이 켜져도 시험이 실제 DB에 붙지 않게 막는다.
 spring:
   datasource:
     url: jdbc:postgresql://import-testcontainers-configuration.invalid/daybook
