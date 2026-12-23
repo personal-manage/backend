@@ -1,0 +1,36 @@
+name: daybook
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: daybook
+      POSTGRES_USER: daybook
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env 파일에 POSTGRES_PASSWORD를 적으세요}
+    ports:
+      # 5432는 이 컴퓨터의 Postgres.app이 쓴다.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # PostgreSQL 18부터 /var/lib/postgresql/data가 아니라 이 경로다.
+      - daybook-db:/var/lib/postgresql
+
+  # 마음껏 지워도 되는 로컬 DB. 실제 매매 내역을 넣지 않는다.
+  local-db:
+    image: postgres:18
+    # 이름을 적을 때만 켜진다: docker compose up -d local-db
+    profiles: [local]
+    environment:
+      POSTGRES_DB: daybook_local
+      POSTGRES_USER: daybook_local
+      POSTGRES_PASSWORD: daybook_local
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - daybook-local-db:/var/lib/postgresql
+
+volumes:
+  daybook-db:
+    name: daybook-db
+  daybook-local-db:
+    name: daybook-local-db
