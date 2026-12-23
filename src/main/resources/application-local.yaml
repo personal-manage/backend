@@ -1,0 +1,6 @@
+# 손으로 시험하는 로컬 DB다.
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5434/daybook_local
+    username: daybook_local
+    password: daybook_local
